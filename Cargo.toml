@@ -1,0 +1,6 @@
+[workspace]
+
+members = ["my-feature-core", "my-feature-tools", "my-features"]
+
+resolver = "3"
+

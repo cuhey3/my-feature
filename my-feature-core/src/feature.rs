@@ -1,0 +1,35 @@
+pub use crate::feature::feature_input::FeatureInput;
+use crate::{Operator, Order};
+
+pub mod cpu_if;
+mod feature_input;
+
+pub type FeatureId = u64;
+
+pub trait Feature {
+    fn get_orders(&mut self) -> (Vec<Order>, bool);
+
+    fn input(&mut self, input: &FeatureInput);
+
+    fn cache_input(&mut self, _value: Option<String>) {
+        unimplemented!()
+    }
+
+    // 注意
+    // timeout 処理を呼ばないことでタイムアウトを妨害することができる
+    // この仕様はアプリケーション上の問題になりうる
+    // ランナー側あるいは feature 側で実際の入力までの時間を計測して弾くべきである
+    fn timeout(&mut self) {
+        unimplemented!()
+    }
+
+    fn operator_created(&mut self, _group_id: String) {
+        unimplemented!()
+    }
+
+    fn set_feature_to_operator(&mut self, _operator: &mut Box<dyn Operator>) {
+        unimplemented!()
+    }
+
+    fn set_feature_id(&mut self, feature_id: FeatureId);
+}
