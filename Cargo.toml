@@ -1,6 +1,6 @@
 [workspace]
 
-members = ["my-feature-core", "my-feature-tools", "my-features"]
+members = ["my-feature-core", "my-feature-tools", "my-feature-wasm-tools", "my-features"]
 
 resolver = "3"
 
