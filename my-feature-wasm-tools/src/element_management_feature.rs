@@ -29,7 +29,7 @@ impl Feature for ElementManagementFeature {
     fn get_feature_id(&self) -> Option<FeatureId> {
         todo!()
     }
-    
+
     fn get_signature(&self) -> String {
         "ElementManagementFeature".to_owned()
     }
