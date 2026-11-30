@@ -22,8 +22,12 @@ impl Feature for ElementManagementFeature {
         todo!()
     }
 
-    fn set_feature_id(&mut self, _feature_id: FeatureId) {
+    fn set_feature_id(&mut self, _signature: String, _feature_id: FeatureId) {
         todo!()
+    }
+
+    fn get_signature(&self) -> String {
+        "ElementManagementFeature".to_owned()
     }
 }
 

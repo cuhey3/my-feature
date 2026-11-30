@@ -112,7 +112,7 @@ version = "0.1.0"
 [[package]]
 name = "my-feature-core"
 version = "0.1.0"
-source = "git+https://github.com/cuhey3/my-feature#d1ba9908ba8c4d4e90e9d2f805cc95434679547c"
+source = "git+https://github.com/cuhey3/my-feature#1d9033b5d5d5a7c792446f49ffe7f090e41ac5c4"
 
 [[package]]
 name = "my-feature-tools"
@@ -124,7 +124,7 @@ dependencies = [
 [[package]]
 name = "my-feature-tools"
 version = "0.1.0"
-source = "git+https://github.com/cuhey3/my-feature#d1ba9908ba8c4d4e90e9d2f805cc95434679547c"
+source = "git+https://github.com/cuhey3/my-feature#1d9033b5d5d5a7c792446f49ffe7f090e41ac5c4"
 dependencies = [
  "my-feature-core 0.1.0 (git+https://github.com/cuhey3/my-feature)",
 ]
