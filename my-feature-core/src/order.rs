@@ -11,6 +11,7 @@ pub enum Order {
     CacheUpdateOrCreate(String, String),
     CreateFeatureId(String),
     Draw(String, Option<FeatureId>, Box<dyn DrawableData>),
+    SendCommand(FeatureId, String),
     Result(String),
 }
 
