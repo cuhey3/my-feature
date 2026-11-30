@@ -79,7 +79,7 @@ impl Feature for GCPFeature {
                 self.gcp_phase = GCPPhase::OneGameInput;
                 (
                     vec![
-                        Order::create_feature_id(),
+                        Order::create_feature_id("GCPFeature".to_owned()),
                         Order::message(self.drawable_data.translate(GCPMessage::Start)),
                     ],
                     true,

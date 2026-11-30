@@ -68,7 +68,7 @@ impl Feature for Connect4Feature {
                 self.connect4_phase = Connect4Phase::PlayerAInput;
                 (
                     vec![
-                        Order::create_feature_id(),
+                        Order::create_feature_id("Connect4Feature".to_owned()),
                         Order::message("ゲームを開始しました".to_owned()),
                     ],
                     true,

@@ -84,7 +84,7 @@ impl Feature for PreGameFeature {
                 self.pre_game_phase = PreGamePhase::ReadLanguageCache;
                 (
                     vec![
-                        Order::create_feature_id(),
+                        Order::create_feature_id("PreGameFeature".to_owned()),
                         Order::message(self.translate(PreGameMessage::Start)),
                     ],
                     true,

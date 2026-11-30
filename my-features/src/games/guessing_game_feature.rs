@@ -59,7 +59,7 @@ impl Feature for GuessingGameFeature {
                 self.guessing_game_phase = GuessingGamePhase::OneGameInput;
                 (
                     vec![
-                        Order::create_feature_id(),
+                        Order::create_feature_id("GuessingGameFeature".to_owned()),
                         Order::message(self.drawable_data.translate(GuessingGameMessage::Start)),
                     ],
                     true,
