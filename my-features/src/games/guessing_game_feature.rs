@@ -59,7 +59,7 @@ impl Feature for GuessingGameFeature {
                 self.guessing_game_phase = GuessingGamePhase::OneGameInput;
                 (
                     vec![
-                        Order::create_feature_id("GuessingGameFeature".to_owned()),
+                        Order::create_feature_id(self.get_signature()),
                         Order::message(self.drawable_data.translate(GuessingGameMessage::Start)),
                     ],
                     true,
@@ -139,12 +139,14 @@ impl Feature for GuessingGameFeature {
         }
     }
 
-    fn set_feature_id(&mut self, feature_id: FeatureId) {
-        if self.feature_id.is_none() {
+    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+        if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
-        } else {
-            panic!()
         }
+    }
+
+    fn get_signature(&self) -> String {
+        "GuessingGameFeature".to_owned()
     }
 }
 

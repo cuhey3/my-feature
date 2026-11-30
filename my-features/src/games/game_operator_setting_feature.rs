@@ -256,9 +256,13 @@ impl Feature for GameOperatorSettingFeature {
         }
     }
 
-    fn set_feature_id(&mut self, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
         if let Some(feature) = self.feature.as_mut() {
-            feature.set_feature_id(feature_id);
+            feature.set_feature_id(signature, feature_id);
         }
+    }
+
+    fn get_signature(&self) -> String {
+        "GameOperatorSettingFeature".to_owned()
     }
 }

@@ -84,7 +84,7 @@ impl Feature for PreGameFeature {
                 self.pre_game_phase = PreGamePhase::ReadLanguageCache;
                 (
                     vec![
-                        Order::create_feature_id("PreGameFeature".to_owned()),
+                        Order::create_feature_id(self.get_signature()),
                         Order::message(self.translate(PreGameMessage::Start)),
                     ],
                     true,
@@ -308,13 +308,15 @@ impl Feature for PreGameFeature {
         }
     }
 
-    fn set_feature_id(&mut self, feature_id: FeatureId) {
-        if self.feature_id.is_some() {
-            if let Some(feature) = self.child_feature.as_mut() {
-                feature.set_feature_id(feature_id);
-            }
-        } else {
+    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+        if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
+        } else if let Some(feature) = self.child_feature.as_mut() {
+            feature.set_feature_id(signature, feature_id);
         }
+    }
+
+    fn get_signature(&self) -> String {
+        "PreGameFeature".to_string()
     }
 }

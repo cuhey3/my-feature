@@ -68,7 +68,7 @@ impl Feature for Connect4Feature {
                 self.connect4_phase = Connect4Phase::PlayerAInput;
                 (
                     vec![
-                        Order::create_feature_id("Connect4Feature".to_owned()),
+                        Order::create_feature_id(self.get_signature()),
                         Order::message("ゲームを開始しました".to_owned()),
                     ],
                     true,
@@ -133,12 +133,14 @@ impl Feature for Connect4Feature {
         }
     }
 
-    fn set_feature_id(&mut self, feature_id: FeatureId) {
-        if self.feature_id.is_none() {
+    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+        if signature == "Connect4Feature" {
             self.feature_id = Some(feature_id);
-        } else {
-            panic!()
         }
+    }
+
+    fn get_signature(&self) -> String {
+        "Connect4Feature".to_owned()
     }
 }
 

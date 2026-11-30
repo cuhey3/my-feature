@@ -79,7 +79,7 @@ impl Feature for GCPFeature {
                 self.gcp_phase = GCPPhase::OneGameInput;
                 (
                     vec![
-                        Order::create_feature_id("GCPFeature".to_owned()),
+                        Order::create_feature_id(self.get_signature()),
                         Order::message(self.drawable_data.translate(GCPMessage::Start)),
                     ],
                     true,
@@ -240,11 +240,13 @@ impl Feature for GCPFeature {
         }
     }
 
-    fn set_feature_id(&mut self, feature_id: FeatureId) {
-        if self.feature_id.is_none() {
+    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+        if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
-        } else {
-            panic!()
         }
+    }
+
+    fn get_signature(&self) -> String {
+        "GCPFeature".to_owned()
     }
 }
