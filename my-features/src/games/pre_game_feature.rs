@@ -316,6 +316,10 @@ impl Feature for PreGameFeature {
         }
     }
 
+    fn get_feature_id(&self) -> Option<FeatureId> {
+        self.feature_id
+    }
+
     fn get_signature(&self) -> String {
         "PreGameFeature".to_string()
     }

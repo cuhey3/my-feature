@@ -246,6 +246,10 @@ impl Feature for GCPFeature {
         }
     }
 
+    fn get_feature_id(&self) -> Option<FeatureId> {
+        self.feature_id
+    }
+
     fn get_signature(&self) -> String {
         "GCPFeature".to_owned()
     }

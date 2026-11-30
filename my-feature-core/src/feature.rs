@@ -33,5 +33,7 @@ pub trait Feature {
 
     fn set_feature_id(&mut self, signature: String, feature_id: FeatureId);
 
+    fn get_feature_id(&self) -> Option<FeatureId>;
+
     fn get_signature(&self) -> String;
 }

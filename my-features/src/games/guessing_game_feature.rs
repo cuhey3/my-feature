@@ -145,6 +145,10 @@ impl Feature for GuessingGameFeature {
         }
     }
 
+    fn get_feature_id(&self) -> Option<FeatureId> {
+        self.feature_id
+    }
+
     fn get_signature(&self) -> String {
         "GuessingGameFeature".to_owned()
     }

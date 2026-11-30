@@ -262,6 +262,10 @@ impl Feature for GameOperatorSettingFeature {
         }
     }
 
+    fn get_feature_id(&self) -> Option<FeatureId> {
+        todo!()
+    }
+
     fn get_signature(&self) -> String {
         "GameOperatorSettingFeature".to_owned()
     }

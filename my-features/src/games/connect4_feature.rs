@@ -139,6 +139,10 @@ impl Feature for Connect4Feature {
         }
     }
 
+    fn get_feature_id(&self) -> Option<FeatureId> {
+        self.feature_id
+    }
+
     fn get_signature(&self) -> String {
         "Connect4Feature".to_owned()
     }
