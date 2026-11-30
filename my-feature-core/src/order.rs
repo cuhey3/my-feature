@@ -9,7 +9,7 @@ pub enum Order {
     Message(String),
     CacheRead(String),
     CacheUpdateOrCreate(String, String),
-    CreateFeatureId,
+    CreateFeatureId(String),
     Draw(String, Option<FeatureId>, Box<dyn DrawableData>),
     Result(String),
 }
@@ -62,7 +62,7 @@ impl Order {
         Order::Result(value)
     }
 
-    pub fn create_feature_id() -> Order {
-        Order::CreateFeatureId
+    pub fn create_feature_id(signature: String) -> Order {
+        Order::CreateFeatureId(signature)
     }
 }
