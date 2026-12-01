@@ -36,10 +36,7 @@ impl Inquiry {
     }
 
     pub fn is_to_me(&self, feature_id: Option<FeatureId>) -> bool {
-        let Some(feature_id) = feature_id else {
-            return false;
-        };
-        self.questioner_feature_id == feature_id || self.answerer_feature_id == feature_id
+        self.is_to_me_question(feature_id) || self.is_to_me_answer(feature_id)
     }
 
     pub fn is_to_me_question(&self, feature_id: Option<FeatureId>) -> bool {
@@ -74,5 +71,17 @@ impl Inquiry {
 
     pub fn set_answer_values(&mut self, values: Vec<InquiryValue>) {
         self.inquiry_answer_values = values;
+    }
+
+    pub fn is_answered(&self) -> bool {
+        !self.inquiry_answer_values.is_empty()
+    }
+
+    pub fn get_questioner_feature_id(&self) -> FeatureId {
+        self.questioner_feature_id
+    }
+    
+    pub fn get_answerer_feature_id(&self) -> FeatureId {
+        self.answerer_feature_id
     }
 }

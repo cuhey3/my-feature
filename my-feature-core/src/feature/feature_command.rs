@@ -49,4 +49,8 @@ impl FeatureCommand {
     pub fn is_to_me(&self, feature_id: Option<FeatureId>) -> bool {
         feature_id == Some(self.send_to)
     }
+
+    pub fn get_send_to_feature_id(&self) -> FeatureId {
+        self.send_to
+    }
 }
