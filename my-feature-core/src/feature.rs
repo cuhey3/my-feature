@@ -1,7 +1,9 @@
+use crate::feature::feature_command::FeatureCommand;
 pub use crate::feature::feature_input::FeatureInput;
 use crate::{Operator, Order};
 
 pub mod cpu_if;
+pub mod feature_command;
 mod feature_input;
 
 pub type FeatureId = u64;
@@ -37,7 +39,7 @@ pub trait Feature {
 
     fn get_signature(&self) -> String;
 
-    fn receive_command(&mut self, feature_id: FeatureId, command: String) {
+    fn receive_command(&mut self, feature_id: FeatureId, feature_command: FeatureCommand) {
         unimplemented!()
     }
 }
