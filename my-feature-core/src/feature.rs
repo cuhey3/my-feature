@@ -39,7 +39,7 @@ pub trait Feature {
 
     fn get_signature(&self) -> String;
 
-    fn receive_command(&mut self, feature_id: FeatureId, feature_command: FeatureCommand) {
+    fn receive_command(&mut self, _feature_command: FeatureCommand) {
         unimplemented!()
     }
 }
