@@ -11,6 +11,7 @@ pub enum CommandArg {
     F64(f64),
 }
 
+#[derive(Clone)]
 pub struct FeatureCommand {
     send_from: FeatureId,
     send_to: FeatureId,
@@ -45,7 +46,7 @@ impl FeatureCommand {
         self.send_from == feature_id
     }
 
-    pub fn is_to_me(&self, feature_id: FeatureId) -> bool {
-        self.send_to == feature_id
+    pub fn is_to_me(&self, feature_id: Option<FeatureId>) -> bool {
+        feature_id == Some(self.send_to)
     }
 }
