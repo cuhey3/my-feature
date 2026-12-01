@@ -47,7 +47,8 @@ impl Inquiry {
             return false;
         };
         // 「私へのクエスチョン」だから回答者が私
-        self.answerer_feature_id == feature_id
+        // まだ回答が入っていない（問い合わせている以上回答済みで empty は有り得ない）
+        self.answerer_feature_id == feature_id && self.get_answer_values().is_empty()
     }
 
     pub fn is_to_me_answer(&self, feature_id: Option<FeatureId>) -> bool {
@@ -55,7 +56,8 @@ impl Inquiry {
             return false;
         };
         // 「私への回答」だから質問者が私
-        self.questioner_feature_id == feature_id
+        // 回答が入っている（問い合わせている以上回答済みで empty は有り得ない）
+        self.questioner_feature_id == feature_id && !self.get_answer_values().is_empty()
     }
 
     pub fn get_inquiry_string(&self) -> &InquiryString {
