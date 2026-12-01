@@ -1,10 +1,12 @@
 use crate::feature::feature_command::FeatureCommand;
 pub use crate::feature::feature_input::FeatureInput;
+use crate::feature::inquiry::Inquiry;
 use crate::{Operator, Order};
 
 pub mod cpu_if;
 pub mod feature_command;
 mod feature_input;
+pub mod inquiry;
 
 pub type FeatureId = u64;
 
@@ -40,6 +42,10 @@ pub trait Feature {
     fn get_signature(&self) -> String;
 
     fn receive_command(&mut self, _feature_command: FeatureCommand) {
+        unimplemented!()
+    }
+
+    fn receive_inquiry(&mut self, _inquiry: Inquiry) {
         unimplemented!()
     }
 }
