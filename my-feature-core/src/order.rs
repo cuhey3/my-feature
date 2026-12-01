@@ -1,6 +1,7 @@
 use crate::drawer::{DrawableData, InputDrawableData};
 use crate::operator::OperatorType;
 use crate::{FeatureId, TimeOutSetting};
+use crate::feature::feature_command::FeatureCommand;
 
 pub enum Order {
     Input(usize, InputDrawableData, Option<TimeOutSetting>),
@@ -11,7 +12,7 @@ pub enum Order {
     CacheUpdateOrCreate(String, String),
     CreateFeatureId(String),
     Draw(String, Option<FeatureId>, Box<dyn DrawableData>),
-    SendCommand(FeatureId, String),
+    SendCommand(FeatureCommand),
     Result(String),
 }
 
