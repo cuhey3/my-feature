@@ -80,7 +80,7 @@ impl Inquiry {
     pub fn get_questioner_feature_id(&self) -> FeatureId {
         self.questioner_feature_id
     }
-    
+
     pub fn get_answerer_feature_id(&self) -> FeatureId {
         self.answerer_feature_id
     }

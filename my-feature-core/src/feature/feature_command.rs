@@ -50,6 +50,10 @@ impl FeatureCommand {
         feature_id == Some(self.send_to)
     }
 
+    pub fn get_send_from_feature_id(&self) -> FeatureId {
+        self.send_from
+    }
+
     pub fn get_send_to_feature_id(&self) -> FeatureId {
         self.send_to
     }
