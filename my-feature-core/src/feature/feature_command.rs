@@ -9,6 +9,7 @@ pub enum CommandArg {
     U64(u64),
     Isize(isize),
     F64(f64),
+    Bool(bool),
 }
 
 #[derive(Clone)]

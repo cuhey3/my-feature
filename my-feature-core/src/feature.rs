@@ -45,7 +45,7 @@ pub trait Feature {
         unimplemented!()
     }
 
-    fn receive_inquiry(&mut self, _inquiry: Inquiry) {
+    fn receive_inquiry(&mut self, _inquiry: &mut Inquiry) {
         unimplemented!()
     }
 }
