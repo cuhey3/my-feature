@@ -57,4 +57,8 @@ pub trait Feature {
     ) {
         unimplemented!()
     }
+
+    fn create_drawable_data(&mut self) -> Box<dyn DrawableData> {
+        unimplemented!()
+    }
 }
