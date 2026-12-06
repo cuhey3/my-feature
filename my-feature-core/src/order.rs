@@ -16,7 +16,7 @@ pub enum Order {
     SendCommand(FeatureCommand),
     Inquiry(Inquiry),
     Result(String),
-    CreateDrawableData(FeatureId),
+    CreateDrawableData(FeatureId, FeatureId),
 }
 
 impl Order {
@@ -71,7 +71,10 @@ impl Order {
         Order::CreateFeatureId(signature)
     }
 
-    pub fn create_drawable_data(feature_id: FeatureId) -> Order {
-        Order::CreateDrawableData(feature_id)
+    pub fn create_drawable_data(
+        to_create_feature_id: FeatureId,
+        to_set_feature_id: FeatureId,
+    ) -> Order {
+        Order::CreateDrawableData(to_create_feature_id, to_set_feature_id)
     }
 }
