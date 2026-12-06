@@ -52,7 +52,7 @@ pub trait Feature {
 
     fn set_other_drawable_data(
         &mut self,
-        _signature: &'static str,
+        _feature_id: &FeatureId,
         _other_drawable_data: Box<dyn DrawableData>,
     ) {
         unimplemented!()
