@@ -75,6 +75,10 @@ impl PreGameFeature {
             },
         }
     }
+
+    pub fn get_signature_static() -> &'static str {
+        "PreGameFeature"
+    }
 }
 
 impl Feature for PreGameFeature {
@@ -308,7 +312,7 @@ impl Feature for PreGameFeature {
         }
     }
 
-    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: &'static str, feature_id: FeatureId) {
         if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
         } else if let Some(feature) = self.child_feature.as_mut() {
@@ -321,6 +325,6 @@ impl Feature for PreGameFeature {
     }
 
     fn get_signature(&self) -> String {
-        "PreGameFeature".to_string()
+        Self::get_signature_static().to_owned()
     }
 }

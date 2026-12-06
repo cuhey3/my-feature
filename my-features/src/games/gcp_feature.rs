@@ -70,6 +70,10 @@ impl GCPFeature {
             Some(TimeOutSetting::new(input_duration)),
         )
     }
+
+    pub fn get_signature_static() -> &'static str {
+        "GCPFeature"
+    }
 }
 
 impl Feature for GCPFeature {
@@ -240,7 +244,7 @@ impl Feature for GCPFeature {
         }
     }
 
-    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: &'static str, feature_id: FeatureId) {
         if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
         }
@@ -251,6 +255,6 @@ impl Feature for GCPFeature {
     }
 
     fn get_signature(&self) -> String {
-        "GCPFeature".to_owned()
+        Self::get_signature_static().to_owned()
     }
 }

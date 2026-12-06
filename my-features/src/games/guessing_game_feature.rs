@@ -49,6 +49,10 @@ impl GuessingGameFeature {
     pub fn get_drawable_data(&self) -> GuessingGameDrawableData {
         self.drawable_data.clone()
     }
+
+    pub fn get_signature_static() -> &'static str {
+        "GuessingGameFeature"
+    }
 }
 
 impl Feature for GuessingGameFeature {
@@ -139,7 +143,7 @@ impl Feature for GuessingGameFeature {
         }
     }
 
-    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: &'static str, feature_id: FeatureId) {
         if signature == self.get_signature() {
             self.feature_id = Some(feature_id);
         }
@@ -150,7 +154,7 @@ impl Feature for GuessingGameFeature {
     }
 
     fn get_signature(&self) -> String {
-        "GuessingGameFeature".to_owned()
+        Self::get_signature_static().to_owned()
     }
 }
 

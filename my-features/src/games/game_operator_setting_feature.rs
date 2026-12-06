@@ -95,6 +95,10 @@ impl GameOperatorSettingFeature {
             })
             .collect::<Vec<Order>>()
     }
+
+    pub fn get_signature_static() -> &'static str {
+        "GameOperatorSettingFeature"
+    }
 }
 
 impl Feature for GameOperatorSettingFeature {
@@ -256,7 +260,7 @@ impl Feature for GameOperatorSettingFeature {
         }
     }
 
-    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: &'static str, feature_id: FeatureId) {
         if let Some(feature) = self.feature.as_mut() {
             feature.set_feature_id(signature, feature_id);
         }
@@ -267,6 +271,6 @@ impl Feature for GameOperatorSettingFeature {
     }
 
     fn get_signature(&self) -> String {
-        "GameOperatorSettingFeature".to_owned()
+        Self::get_signature_static().to_owned()
     }
 }

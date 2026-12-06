@@ -59,6 +59,10 @@ impl Connect4Feature {
             .map(|n| (n.to_owned(), n))
             .collect::<Vec<_>>()
     }
+
+    pub fn get_signature_static() -> &'static str {
+        "Connect4Feature"
+    }
 }
 
 impl Feature for Connect4Feature {
@@ -133,7 +137,7 @@ impl Feature for Connect4Feature {
         }
     }
 
-    fn set_feature_id(&mut self, signature: String, feature_id: FeatureId) {
+    fn set_feature_id(&mut self, signature: &'static str, feature_id: FeatureId) {
         if signature == "Connect4Feature" {
             self.feature_id = Some(feature_id);
         }
@@ -144,7 +148,7 @@ impl Feature for Connect4Feature {
     }
 
     fn get_signature(&self) -> String {
-        "Connect4Feature".to_owned()
+        Self::get_signature_static().to_owned()
     }
 }
 
