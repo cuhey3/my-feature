@@ -1,3 +1,4 @@
+use crate::drawer::DrawableData;
 use crate::feature::feature_command::FeatureCommand;
 pub use crate::feature::feature_input::FeatureInput;
 use crate::feature::inquiry::Inquiry;
@@ -46,6 +47,14 @@ pub trait Feature {
     }
 
     fn receive_inquiry(&mut self, _inquiry: &mut Inquiry) {
+        unimplemented!()
+    }
+
+    fn set_other_drawable_data(
+        &mut self,
+        _signature: &'static str,
+        _other_drawable_data: Box<dyn DrawableData>,
+    ) {
         unimplemented!()
     }
 }

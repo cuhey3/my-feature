@@ -16,6 +16,7 @@ pub enum Order {
     SendCommand(FeatureCommand),
     Inquiry(Inquiry),
     Result(String),
+    CreateDrawableData(&'static str),
 }
 
 impl Order {
@@ -68,5 +69,9 @@ impl Order {
 
     pub fn create_feature_id(signature: String) -> Order {
         Order::CreateFeatureId(signature)
+    }
+
+    pub fn create_drawable_data(s: &'static str) -> Order {
+        Order::CreateDrawableData(s)
     }
 }
