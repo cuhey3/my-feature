@@ -3,6 +3,7 @@ use crate::feature::feature_command::FeatureCommand;
 pub use crate::feature::feature_input::FeatureInput;
 use crate::feature::inquiry::Inquiry;
 use crate::{Operator, Order};
+use std::any::Any;
 
 pub mod cpu_if;
 pub mod feature_command;
@@ -53,7 +54,7 @@ pub trait Feature {
     fn set_other_drawable_data(
         &mut self,
         _feature_id: &FeatureId,
-        _other_drawable_data: Box<dyn DrawableData>,
+        _other_drawable_data: Box<dyn Any + 'static>,
     ) {
         unimplemented!()
     }
